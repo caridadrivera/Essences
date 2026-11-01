@@ -4,7 +4,7 @@ import ScreenWrapper from '../../../../components/ScreenWrapper'
 import Avatar from '../../../../components/Avatar'
 import { theme } from '../../../../constants/theme'
 import { hp, wp } from '../../../../helpers/common'
-import bgImg from '../../../../assets/images/bg.jpeg'
+import bgImg from '../../../../assets/images/cover-placeholder.svg'
 import BackButton from '../../../../components/BackButton'
 import { router, useRouter } from 'expo-router'
 import { useAuth } from '../../../../context/AuthContext'
@@ -209,7 +209,7 @@ const EditProfile = () => {
     };
 
 
-    let backgroundImgSrc = user.background_image && typeof user.background_image == 'object' ? user.background_image.uri : getUserImage(user.background_image)
+    let backgroundImgSrc = user.background_image && typeof user.background_image == 'object' ? user.background_image.uri : getUserImage(user.background_image, bgImg)
     let profileImgSrc = user.profile_image && typeof user.profile_image == 'object' ? user.profile_image.uri : getUserImage(user.profile_image)
 
 

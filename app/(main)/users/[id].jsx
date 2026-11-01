@@ -6,6 +6,7 @@ import Avatar from '../../../components/Avatar'
 import { ScrollView } from 'react-native'
 import { useAuth } from '../../../context/AuthContext'
 import { Image } from 'expo-image'
+import bgImg from '../../../assets/images/cover-placeholder.svg'
 import { getUserImage } from '../../../services/userProfileImage'
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import PostCard from '../../../components/postCard'
@@ -31,7 +32,7 @@ const Profile = () => {
 
   useEffect(() => {
     fetchData();
-    setbgImage(getUserImage(background_img))
+    setbgImage(getUserImage(background_img, bgImg))
   }, []);
 
 

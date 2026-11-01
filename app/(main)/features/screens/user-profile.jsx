@@ -8,6 +8,7 @@ import { router, useLocalSearchParams } from 'expo-router'
 import { ScrollView } from 'react-native'
 import Icon from '../../../../assets/icons'
 import { Image } from 'expo-image'
+import bgImg from '../../../../assets/images/cover-placeholder.svg'
 import { getUserImage } from '../../../../services/userProfileImage'
 import ScreenWrapper from '../../../../components/ScreenWrapper'
 import PostCard from '../../../../components/postCard'
@@ -54,7 +55,7 @@ const userProfile = () => {
     };
 
     fetchData();
-    setbgImage(getUserImage(background_img))
+    setbgImage(getUserImage(background_img, bgImg))
 
     const postChannel = supabase
       .channel('realtime:posts') // good practice to prefix channels uniquely

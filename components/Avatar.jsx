@@ -1,5 +1,4 @@
 import React from 'react';
-import profilePic from '../assets/images/download.jpeg'
 import { hp } from '../helpers/common';
 import { theme } from '../constants/theme';
 import { Image } from 'expo-image';

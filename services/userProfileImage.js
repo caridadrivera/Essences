@@ -4,11 +4,11 @@ import { supabase } from '../lib/supabase'
 
 
 
-export const getUserImage = imagePath =>{
+export const getUserImage = (imagePath, fallbackImage) =>{
     if(imagePath){
         return getSupabaseFileUrl(imagePath);
     } else {
-        return  require('../assets/images/download.jpeg')
+        return fallbackImage || require('../assets/images/profile-placeholder.svg')
     }
 }
 
