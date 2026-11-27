@@ -160,6 +160,7 @@ const PostsByTopic = () => {
         <PostCard
           key={post.id}
           item={post}
+          onDeleted={id => setPosts(prev => prev.filter(p => p.id !== id))}
           openPostMenu={() => {
             setSelectedPost(post.id);
             setBottomSheetType('post');

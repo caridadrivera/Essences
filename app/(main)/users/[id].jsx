@@ -196,6 +196,7 @@ const Profile = () => {
           <PostCard
             key={post.id}
             item={post}
+            onDeleted={id => setAllPosts(prev => prev.filter(p => p.id !== id))}
             router={router}
           />
         ))}

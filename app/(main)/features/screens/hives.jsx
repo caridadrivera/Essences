@@ -156,7 +156,11 @@ const Hives = () => {
                 data={postsByTopic[selectedTopicId]}
                 keyExtractor={item => item.id?.toString() || Math.random().toString()}
                 renderItem={({ item }) => (
-                  <PostCard item={item} openPostMenu={() => { setSelectedPost(item); setModalVisible(true) }} />
+                  <PostCard
+                    item={item}
+                    openPostMenu={() => { setSelectedPost(item); setModalVisible(true) }}
+                    onDeleted={id => handlePostDelete({ old: { id, topicId: item.topicId } })}
+                  />
                 )}
               />
             ) : (

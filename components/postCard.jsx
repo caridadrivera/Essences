@@ -12,7 +12,7 @@ import { useRouter } from 'expo-router';
 import { supabase } from '../lib/supabase';
 import CommentsSheet from './CommentsSheet';
 
-const PostCard = ({ item, setIsPostDeleted }) => {
+const PostCard = ({ item, onDeleted }) => {
   const { user } = useAuth();
   const router = useRouter();
   const [likes, setLikes] = useState([]);
@@ -53,7 +53,7 @@ const PostCard = ({ item, setIsPostDeleted }) => {
 
   const liked = likes?.some(like => like.userId === user?.id);
   const isReposted = reposts?.some((r) => r.userId === user?.id);
-  const isOwnPost = item?.userId === user?.id || item?.users?.id === user?.id;
+  const isOwnPost = !!user?.id && (item?.userId === user.id || item?.users?.id === user.id);
 
   const onLike = async () => {
     const previousLikes = [...likes];
@@ -134,11 +134,11 @@ const PostCard = ({ item, setIsPostDeleted }) => {
         .delete()
         .match({ id: item.id, userId: user.id });
       if (error) throw error;
-      Alert.alert('Deleted', 'Post deleted');
-      setIsPostDeleted(true);
       setMenuVisible(false);
+      onDeleted?.(item.id);
+      Alert.alert('Deleted', 'Post deleted');
     } catch (err) {
-      Alert.alert('Error', err.message);
+      Alert.alert('Error', err?.message || 'Could not delete the post');
     }
   };
 
@@ -188,7 +188,7 @@ const PostCard = ({ item, setIsPostDeleted }) => {
                   }}
                 >
                   <View style={[styles.menu, { top: menuPosition.top, left: menuPosition.left }]}>
-                    {user?.id === item?.users?.id ? (
+                    {isOwnPost ? (
                       <TouchableOpacity
                         onPress={(e) => {
                           e.stopPropagation();

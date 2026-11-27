@@ -20,6 +20,7 @@ import { createOrUpdatePost } from '../../../../services/postService'
 import { canPostContent } from '../../../../services/moderationService'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
 import TopicTabs from '../../../../components/TopicTabs'
+import PrivateJournalButton from '../../../../components/PrivateJournalButton'
 
 
 
@@ -391,6 +392,7 @@ const userProfile = () => {
         {!!name && <Text style={styles.profileName}>{name}</Text>}
         {!!bio?.trim() && <Text style={styles.profileBio}>{bio}</Text>}
       </View>
+      <PrivateJournalButton />
       <View style={styles.contentContainer}>
         {topics.length > 0 ? (
           <View style={styles.topicHeader}>
@@ -444,7 +446,15 @@ const userProfile = () => {
             <FlatList
               data={selectedPosts}
               keyExtractor={(item) => item.id?.toString()}
-              renderItem={({ item }) => <PostCard item={item} setIsPostDeleted={setIsPostDeleted} />}
+              renderItem={({ item }) => (
+                <PostCard
+                  item={item}
+                  onDeleted={id => {
+                    handlePostDelete({ old: { id, topicId: item.topicId } });
+                    setIsPostDeleted(true);
+                  }}
+                />
+              )}
               contentContainerStyle={styles.storyListContent}
               showsVerticalScrollIndicator={false}
             />

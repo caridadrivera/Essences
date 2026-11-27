@@ -5,14 +5,25 @@ import { supabase } from '../lib/supabase';
 
 export const fetchJournalEntries = async (userId) => {
   try {
-    const { data, error } = await supabase
-      .from('journal_entries')
-      .select('*')
-      .eq('userId', userId)
-      .order('created_at', { ascending: false });
+    const pageSize = 100;
+    const entries = [];
+    let page;
 
-    if (error) return { success: false, msg: error.message };
-    return { success: true, data };
+    do {
+      const { data, error } = await supabase
+        .from('journal_entries')
+        .select('*')
+        .eq('userId', userId)
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(entries.length, entries.length + pageSize - 1);
+
+      if (error) return { success: false, msg: error.message };
+      page = data;
+      entries.push(...page);
+    } while (page.length === pageSize);
+
+    return { success: true, data: entries };
   } catch (error) {
     return { success: false, msg: 'Could not fetch journal entries' };
   }
