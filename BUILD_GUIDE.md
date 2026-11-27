@@ -235,6 +235,7 @@ eas credentials
 
 ## Important Notes
 
+- **Native iOS app icon**: This repository includes a native iOS project, so changing `expo.icon` alone does not update the App Store icon. Keep `ios/Essences/Images.xcassets/AppIcon.appiconset/App-Icon-1024x1024@1x.png` synchronized with `assets/icon.png` as an opaque 1024x1024 PNG, then rebuild and upload a new binary.
 - **iOS SDK Requirement (ITMS-90725)**: Starting April 28, 2026, Apple requires all iOS/iPadOS apps to be built with the **iOS 26 SDK (Xcode 26+)**. The `eas.json` production profile uses `"image": "macos-sequoia-15.6-xcode-26.2"` to satisfy this requirement.
 - **First iOS Build**: Apple review process takes 24-48 hours
 - **First Android Build**: Google review takes 2-3 hours
